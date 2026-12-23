@@ -34,6 +34,13 @@ h3{font-size:21px;line-height:1.2}p{margin:0}a{color:inherit}img{max-width:100%}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:99px;border:2px solid var(--edge);background:#000;font-weight:650;text-decoration:none;box-shadow:4px 4px 0 var(--slate);transition:transform .15s,box-shadow .15s}
 .btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--slate)}.btn.on{background:#fff;color:#000;border-color:#fff;box-shadow:4px 4px 0 var(--teal)}
 :focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+/* Cards lift and tilt under the mouse, alternating direction */
+.card,.ppl div{transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+.card:hover,.ppl div:hover{transform:translateY(-4px) rotate(var(--tilt,1.6deg));position:relative;z-index:1}
+.card:hover{box-shadow:11px 12px 0 var(--sh,#24292f)}
+.card:nth-child(even),.ppl div:nth-child(even){--tilt:-1.6deg}.card:nth-child(3n){--tilt:.9deg}
+.card.dates:hover,.og>.card:hover{transform:none;box-shadow:8px 8px 0 #24292f}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
