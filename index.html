@@ -17,7 +17,6 @@
 @font-face{font-family:"Bowlby One";src:url(fonts/bowlby-one-latin-400-normal.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Work Sans";src:url(fonts/work-sans-latin-ext-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-02FF,U+1E00-1EFF}
 @font-face{font-family:"Work Sans";src:url(fonts/work-sans-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2190-2193,U+2212}
-/* Palette taken from the "Ranking images, masks, and changes" slides */
 :root{color-scheme:dark;--bg:#000;--panel:#14181c;--line:#30363d;--ink:#fff;--soft:#c3c8d0;--teal:#55a398;--mint:#8dd3c7;--pine:#16302c;--red:#e5534b;--coral:#ff8f78;--wine:#2c1311;--amber:#f2c45f;--umber:#382e1c;--slate:#4e545c;--edge:#dfe3ec}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
@@ -64,12 +63,12 @@ header .btn{min-height:44px;padding:0 20px;font-size:15px;margin-left:8px;flex:n
 
 <main id="top">
 <style>
-.hero{padding-top:clamp(28px,4vw,56px)}
+.hero{padding-top:clamp(24px,2.6vw,40px)}
 .hero .in{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
-.hero h1 img{display:block;width:min(100%,600px);height:auto;margin-left:-10px}
+.hero h1 img{display:block;width:min(100%,540px);height:auto;margin-left:-10px}
 .hero h1 b{display:block;font-weight:400;font-size:clamp(27px,3.35vw,43px);line-height:1.1;text-transform:uppercase;margin-top:20px}
 .hero h1 u{text-decoration:none;background:linear-gradient(var(--pine),var(--pine)) 0 62%/100% 34% no-repeat}
-.hero .lead{color:#fff}.go{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.hero .lead{color:#fff;font-size:17px;line-height:1.5;max-width:37em;margin-top:18px}.go{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
 .stack2{display:grid;gap:26px}
 .big{position:relative;background:var(--teal);color:#000;--sh:var(--pine);padding:28px}
 .big strong{display:block;font:400 clamp(40px,5vw,66px)/.98 "Bowlby One","Arial Black",sans-serif;text-transform:uppercase}
@@ -87,14 +86,14 @@ header .btn{min-height:44px;padding:0 20px;font-size:15px;margin-left:8px;flex:n
 <section class="band hero dots"><div class="in">
 <div>
 <h1><img src="assets/ragu-logo.svg" alt="RAGU" width="1532" height="396"><b>Retrieval-Augmented <u>Generation</u> and <u>Understanding</u></b></h1>
-<p class="lead">Vision models keep most of what they know in their parameters, so updates are costly and rare or recent things get missed. Retrieval lets a model consult an external, editable memory instead. RAGU brings together the people who do this for <strong class="m">visual understanding</strong> and for <strong class="c">visual generation</strong>.</p>
+<p class="lead">Vision models store much of their knowledge in parameters, making updates costly and leaving them vulnerable to stale knowledge, rare concepts, and unsupported outputs. Retrieval augmentation offers a complementary paradigm: models query external, editable memories of images, regions, captions, videos, or 3D assets and integrate retrieved evidence into their predictions. RAGU brings together researchers in <strong class="m">visual understanding</strong> and <strong class="c">generation</strong> to study shared principles of memory construction, retrieval, fusion, scaling, evaluation, and trustworthy use. Through invited talks and contributed papers, the workshop aims to establish retrieval augmentation as a general modeling framework rather than a task-specific component.</p>
 <div class="go"><a class="btn on" href="#papers">Call for papers</a><a class="btn" href="#program">See the program</a></div>
 </div>
 <div class="stack2">
 <div class="card big"><strong>CVPR<br>2027<br>Workshop</strong>
 <svg class="star" viewBox="0 0 140 140" role="img" aria-label="1st edition"><path id="burst" fill="#f2c45f" stroke="#000" stroke-width="3" stroke-linejoin="round"/><text x="70" y="69" text-anchor="middle" font-family="Bowlby One,Arial Black,sans-serif" font-size="25">1st</text><text x="70" y="88" text-anchor="middle" font-family="Bowlby One,Arial Black,sans-serif" font-size="16">edition</text></svg>
 <div class="chips"><div><b>June 20 or 21</b>Exact day to be announced</div><div><b>Seattle, USA</b>Co-located with CVPR</div><div><b>Half day</b>In person</div></div></div>
-<div class="card ask"><small>The question we share</small><p>When should a vision model rely on its parameters, and when should it look things up?</p></div>
+<div class="card ask"><small>Our aim</small><p>Retrieval augmentation as a general modeling framework, not a <b class="nb">task-specific</b> component</p></div>
 </div>
 </div></section>
 
@@ -111,12 +110,12 @@ header .btn{min-height:44px;padding:0 20px;font-size:15px;margin-left:8px;flex:n
 </style>
 <section class="band" id="speakers"><div class="in">
 <div class="top2"><h2><span>Five</span><span class="t">keynote</span><span class="r">speakers</span></h2>
-<p class="lead">From the roots of data-driven vision to language models, dense prediction, image generation and robots. All five speakers have confirmed and will be there in person.</p></div>
+<p class="lead">Their expertise spans retrieval foundations, dense prediction, generative modeling, language models, and embodied systems. All five have confirmed and will attend in person.</p></div>
 <div class="sp">
-<article class="card pine"><div class="art" data-i="AE" data-photo="assets/speakers/efros.jpg" data-k="t"></div><div class="tx"><p class="af m">UC Berkeley</p><h3>Alexei A. Efros</h3><p>His data-driven, non-parametric vision work is a foundation for retrieval at scale.</p><a href="https://people.eecs.berkeley.edu/~efros/">Homepage</a></div></article>
-<article class="card wine"><div class="art" data-i="BO" data-photo="assets/speakers/ommer.jpg" data-k="r"></div><div class="tx"><p class="af c">LMU Munich</p><h3>Björn Ommer</h3><p>His semi-parametric diffusion models give visual generation an external memory.</p><a href="https://ommer-lab.com/people/ommer/">Homepage</a></div></article>
-<article class="card umber"><div class="art" data-i="YA" data-photo="assets/speakers/asano.jpg" data-k="a"></div><div class="tx"><p class="af a">University of Technology Nuremberg</p><h3>Yuki M. Asano</h3><p>His work on retrieval-based dense prediction and in-context scene understanding ties memory to perception.</p><small>Photo: Die Junge Akademie/Bernd Brundert</small><a href="https://yukimasano.github.io/">Homepage</a></div></article>
-<article class="card umber"><div class="art" data-i="AA" data-photo="assets/speakers/asai.jpg" data-k="a"></div><div class="tx"><p class="af a">Carnegie Mellon University and Ai2</p><h3>Akari Asai</h3><p>Her work on Self-RAG and adaptive retrieval covers what language models learned about retrieval and attribution.</p><a href="https://akariasai.github.io/">Homepage</a></div></article>
+<article class="card pine"><div class="art" data-i="AE" data-photo="assets/speakers/efros.jpg" data-k="t"></div><div class="tx"><p class="af m">UC Berkeley</p><h3>Alexei A. Efros</h3><p>His work on data-driven, non-parametric vision provides a foundational perspective on retrieval at scale.</p><a href="https://people.eecs.berkeley.edu/~efros/">Homepage</a></div></article>
+<article class="card wine"><div class="art" data-i="BO" data-photo="assets/speakers/ommer.jpg" data-k="r"></div><div class="tx"><p class="af c">LMU Munich</p><h3>Björn Ommer</h3><p>His work on semi-parametric diffusion addresses retrieval and external memory for visual generation.</p><a href="https://ommer-lab.com/people/ommer/">Homepage</a></div></article>
+<article class="card umber"><div class="art" data-i="YA" data-photo="assets/speakers/asano.jpg" data-k="a"></div><div class="tx"><p class="af a">University of Technology Nuremberg</p><h3>Yuki M. Asano</h3><p>His work on retrieval-based dense prediction and in-context scene understanding connects memory to visual perception.</p><small>Photo: Die Junge Akademie/Bernd Brundert</small><a href="https://yukimasano.github.io/">Homepage</a></div></article>
+<article class="card umber"><div class="art" data-i="AA" data-photo="assets/speakers/asai.jpg" data-k="a"></div><div class="tx"><p class="af a">Carnegie Mellon University and Ai2</p><h3>Akari Asai</h3><p>Her work on Self-RAG and adaptive retrieval brings perspectives on retrieval-augmented language models and attribution.</p><a href="https://akariasai.github.io/">Homepage</a></div></article>
 <article class="card pine"><div class="art" data-i="SY" data-photo="assets/speakers/yun.jpg" data-k="t"></div><div class="tx"><p class="af m">NAVER AI Lab</p><h3>Sangdoo Yun</h3><p>His work on test-time retrieval connects visual memory to embodied and vision-language-action models.</p><a href="https://sangdooyun.github.io/">Homepage</a></div></article>
 <article class="card wine"><div class="art" data-i="You?" data-k="r"></div><div class="tx"><p class="af c">Spotlight orals</p><h3>And maybe you</h3><p>Five seven-minute spotlights go mainly to accepted CVPR 2027 papers, plus one or two of the best workshop papers.</p><a href="#papers">How to take part</a></div></article>
 </div>
@@ -134,7 +133,7 @@ header .btn{min-height:44px;padding:0 20px;font-size:15px;margin-left:8px;flex:n
 </style>
 <section class="band dots" id="program"><div class="in pg">
 <div><h2><span class="t">One</span><span>morning in</span><span class="r">Seattle</span></h2>
-<p class="lead">Keynotes run 25 minutes including questions. Posters are grouped by mechanism, not by application, so people from recognition, generation and multimodal learning meet around the same problem.</p>
+<p class="lead">Keynotes run 25 minutes including questions. Posters are grouped by mechanism (memory, retrieval, fusion, and evaluation) rather than by application, so that researchers from recognition, generation, and multimodal learning meet around shared problems.</p>
 <p class="note"><strong class="a">Preliminary schedule.</strong> The order and themes of the talks may still change. Times are local to Seattle.</p></div>
 <ol>
 <li class="card"><time>08:30–08:40</time><h3>Welcome</h3><span>Retrieval as a modeling paradigm for vision</span></li>
@@ -163,11 +162,11 @@ header .btn{min-height:44px;padding:0 20px;font-size:15px;margin-left:8px;flex:n
 </style>
 <section class="band" id="papers"><div class="in">
 <div class="top2"><h2><span>Bring</span><span class="r">your</span><span class="t">paper</span></h2>
-<p class="lead">There are three ways in: finished work, work in progress, or a paper CVPR has already accepted. Everything accepted is presented as a poster, and a few papers get a spotlight.</p></div>
+<p class="lead">Three tracks, all managed through OpenReview. All accepted papers are presented in the poster session. Spotlight orals go mainly to accepted CVPR 2027 papers, together with the one or two best workshop papers.</p></div>
 <div class="tr">
 <div class="card pine"><p class="k m">In the proceedings</p><h3>Full papers</h3><p>5 to 8 pages, excluding references. Novel, unpublished work, reviewed double-blind. Published in the CVPR 2027 Workshop Proceedings.</p></div>
 <div class="card umber"><p class="k a">Not in the proceedings</p><h3>Extended abstracts</h3><p>Up to 4 pages, excluding references. Work in progress, preliminary results and position papers, reviewed double-blind.</p></div>
-<div class="card wine"><p class="k c">Not in the proceedings</p><h3>Accepted CVPR papers</h3><p>Already accepted to the CVPR 2027 main conference? Present it at RAGU too. The organizers check only that it fits the topic.</p></div>
+<div class="card wine"><p class="k c">Not in the proceedings</p><h3>Accepted CVPR papers</h3><p>Accepted main-conference papers can also be presented at RAGU. The organizers assess relevance and will also invite relevant papers.</p></div>
 </div>
 <div class="card dates"><div><h3>Planned dates</h3><p>All dates are in 2027 and will be confirmed with the final call. Submission is through OpenReview and <strong class="a">is not open yet</strong>.</p></div>
 <ul>
@@ -191,36 +190,45 @@ header .btn{min-height:44px;padding:0 20px;font-size:15px;margin-left:8px;flex:n
 .flow>svg{width:34px;justify-self:center}
 .q{border:2px solid var(--slate);border-radius:99px;padding:9px 16px;background:#000;font-size:16px;display:flex;gap:10px;align-items:center}.q svg{flex:none;width:20px}
 .mem{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:7px}.mem i{aspect-ratio:1;border-radius:22%;background:var(--slate)}
-.mem .y{background:var(--teal);box-shadow:0 0 0 2px #000,0 0 0 4px var(--mint)}.mem .n{background:var(--red)}
+.mem .y{background:var(--teal);box-shadow:0 0 0 2px #000,0 0 0 4px var(--mint)}
 .out{display:grid;gap:10px}.out div{border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.4}.out b{display:block;font-size:17px}
 .tp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.tp .card{padding:22px}.tp p{color:var(--soft);font-size:16px;margin-top:8px}
 @media(max-width:940px){.flow{grid-template-columns:minmax(0,1fr)}.flow>svg{transform:rotate(90deg)}.tp{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.tp{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band dots" id="about"><div class="in">
-<div class="top2"><h2><span class="r">What a</span><span>model lacks,</span><span class="t">it can look up</span></h2>
-<p class="lead">Retrieval changed language modeling. In vision the same idea is spread across recognition, multimodal learning, information retrieval and generation, and those groups rarely compare notes. RAGU treats retrieval as one general way to build models, whatever the task.</p></div>
+<div class="top2"><h2><span>Motivation</span><span class="r">and</span><span class="t">scope</span></h2>
+<p class="lead">Retrieval augmentation has transformed language modeling by giving models access to information beyond their parameters. A growing body of work brings this paradigm to computer vision, across both understanding and generation. Despite their shared structure, these efforts remain fragmented across recognition, multimodal learning, information retrieval, and generative modeling. RAGU brings these communities together around shared questions.</p></div>
 <div class="flow">
-<div class="card"><h3>A query comes in</h3><div class="q"><svg viewBox="0 0 20 20" fill="none" stroke="#55a398" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="5.6"/><path d="M7.6 12.4 2 18"/></svg>an image, a region, a text</div><p>What should the model search with, and how does it learn to ask?</p></div>
+<div class="card"><h3>A vision model</h3><p>Instead of relying only on what it learned during training, the model queries an external memory.</p></div>
 <svg viewBox="0 0 34 20" aria-hidden="true"><path d="M0 10h24" stroke="#8dd3c7" stroke-width="3"/><path d="M20 1l13 9-13 9z" fill="#8dd3c7"/></svg>
-<div class="card pine"><h3>The memory answers</h3><div class="mem" id="mem" role="img" aria-label="A grid of memory items. Four are retrieved, two are look-alikes."></div><p>Images, regions, captions, videos or 3D assets. <strong class="m">Useful evidence</strong> has to be told apart from <strong class="c">look-alikes</strong>.</p></div>
+<div class="card pine"><h3>External, editable memory</h3><div class="mem" id="mem" role="img" aria-label="A grid of memory items, four of them retrieved"></div><p>Images, regions, captions, videos, or 3D assets. The <strong class="m">retrieved evidence</strong> informs the output.</p></div>
 <svg viewBox="0 0 34 20" aria-hidden="true"><path d="M0 10h24" stroke="#8dd3c7" stroke-width="3"/><path d="M20 1l13 9-13 9z" fill="#8dd3c7"/></svg>
-<div class="card"><h3>The model uses it</h3><div class="out"><div style="background:var(--pine)"><b class="m">To understand</b>recognition, detection, segmentation, question answering</div><div style="background:var(--wine)"><b class="c">To generate</b>images, video, motion, 3D</div></div></div>
+<div class="card"><h3>Prediction or generation</h3><div class="out"><div style="background:var(--pine)"><b class="m">Understanding</b>recognition, detection, vision-language modeling, visual question answering, document retrieval</div><div style="background:var(--wine)"><b class="c">Generation</b>images, motion, 3D</div></div></div>
 </div>
-<h3 style="font-size:clamp(28px,3.4vw,42px);margin-bottom:28px">Topics we want to see</h3>
+<h3 style="font-size:clamp(28px,3.4vw,42px);margin-bottom:28px">Shared questions</h3>
+<div class="tp" style="margin-bottom:72px">
+<div class="card"><h3 class="m">Memory</h3><p>What should a visual memory contain, and at what granularity?</p></div>
+<div class="card"><h3 class="a">Retrieval and fusion</h3><p>How should queries and retrieval objectives be learned, and how should retrieved evidence be fused with parametric representations?</p></div>
+<div class="card"><h3 class="c">Memory or capacity</h3><p>When does external memory offer a better trade-off than additional model capacity?</p></div>
+<div class="card"><h3 class="a">Scaling</h3><p>How do systems scale with memory size and retrieval depth?</p></div>
+<div class="card"><h3 class="c">Generated data</h3><p>Can generated data serve as reliable inference-time memory?</p></div>
+<div class="card"><h3 class="m">Evaluation</h3><p>How should retrieval-augmented systems be evaluated for robustness, efficiency, provenance, privacy, and attribution?</p></div>
+</div>
+<h3 style="font-size:clamp(28px,3.4vw,42px);margin-bottom:28px">Topics</h3>
 <div class="tp">
-<div class="card"><h3 class="m">Memory design</h3><p>What to store and how finely: images, regions, parts, features, graphs. Compression, indexing and scaling.</p></div>
-<div class="card"><h3 class="a">Retrieval and fusion</h3><p>Learning queries and retrieval objectives. Combining evidence with predictions by attention, voting or reranking.</p></div>
-<div class="card"><h3 class="c">Recognition</h3><p>Classification, open-vocabulary detection and segmentation, long-tail and fine-grained classes, test-time adaptation.</p></div>
-<div class="card"><h3 class="a">Generation</h3><p>Reference-guided and semi-parametric diffusion for images, video, motion and 3D. Retrieval-augmented score distillation.</p></div>
-<div class="card"><h3 class="c">Multimodal and documents</h3><p>Generation grounded in vision, visual document retrieval, knowledge-intensive visual question answering.</p></div>
-<div class="card"><h3 class="m">Video and streaming</h3><p>Long-context and real-time understanding with an external memory.</p></div>
-<div class="card"><h3 class="c">Embodied retrieval</h3><p>Memory-augmented navigation, manipulation and driving.</p></div>
-<div class="card"><h3 class="m">Synthetic memories</h3><p>Generative models as sources of retrievable knowledge. Memory banks that mix real and synthetic data.</p></div>
-<div class="card"><h3 class="a">Efficiency and scaling</h3><p>Memory versus parameters, scaling laws for retrieval, edge deployment.</p></div>
-<div class="card"><h3 class="m">Trustworthy retrieval</h3><p>Attribution and copyright, privacy and unlearning through editable memories, fairness, provenance, memory poisoning.</p></div>
-<div class="card"><h3 class="a">Benchmarks</h3><p>Datasets, metrics and evaluation for retrieval-augmented vision.</p></div>
-<div class="card pine"><h3>Not on the list?</h3><p>If your system queries an external memory and uses what it finds to predict or generate, it belongs here.</p></div>
+<div class="card"><h3 class="m">Memory design</h3><p>What to store (images, regions, parts, features, graphs); granularity, compression, indexing, and scaling of visual memories.</p></div>
+<div class="card"><h3 class="a">Retrieval and fusion mechanisms</h3><p>Learning queries and retrieval objectives; combining retrieved evidence with parametric predictions via attention over memory, voting, or reranking.</p></div>
+<div class="card"><h3 class="c">Retrieval-augmented recognition</h3><p>Classification, open-vocabulary detection and segmentation, long-tail and fine-grained recognition, test-time adaptation via retrieval.</p></div>
+<div class="card"><h3 class="a">Retrieval-augmented generation</h3><p>Reference-guided and semi-parametric diffusion for images, video, motion, and 3D; retrieval-augmented score distillation.</p></div>
+<div class="card"><h3 class="c">Multimodal and document understanding</h3><p>Retrieval-augmented generation grounded in vision; visual document retrieval; knowledge-intensive VQA.</p></div>
+<div class="card"><h3 class="m">Video and streaming</h3><p>Long-context and real-time understanding with external memory.</p></div>
+<div class="card"><h3 class="c">Embodied retrieval</h3><p>Memory-augmented navigation, manipulation, and driving.</p></div>
+<div class="card"><h3 class="m">Synthetic memories</h3><p>Generative models as sources of retrievable knowledge; hybrid real and synthetic memory banks.</p></div>
+<div class="card"><h3 class="a">Efficiency and scaling</h3><p>Memory vs. parameter trade-offs; retrieval scaling laws; edge deployment.</p></div>
+<div class="card"><h3 class="m">Trustworthy retrieval</h3><p>Attribution and copyright, privacy and unlearning via editable memories, fairness of retrieval corpora, provenance, and attacks such as memory poisoning.</p></div>
+<div class="card"><h3 class="a">Benchmarks and evaluation</h3><p>For retrieval-augmented vision.</p></div>
+<div class="card pine"><h3>What fits</h3><p>Systems that explicitly query an external memory and use the retrieved evidence to inform a prediction or generation, and research on the memories and retrieval mechanisms that enable them.</p></div>
 </div>
 </div></section>
 
@@ -286,7 +294,7 @@ footer small{grid-column:1/-1;border-top:2px solid #000;padding-top:18px;font-si
 const pts=[];for(let i=0;i<28;i++){const r=i%2?50:67,a=i*Math.PI/14;pts.push((70+r*Math.sin(a)).toFixed(1)+' '+(70-r*Math.cos(a)).toFixed(1))}
 document.getElementById('burst').setAttribute('d','M'+pts.join('L')+'Z');
 
-const hit={10:'y',13:'y',19:'y',21:'y',5:'n',24:'n'};
+const hit={10:'y',13:'y',19:'y',21:'y'};
 document.getElementById('mem').innerHTML=Array.from({length:32},(_,i)=>`<i class="${hit[i]||''}"></i>`).join('');
 
 /* Speaker photos: add the file named in data-photo (square, 800px or more) and it covers the initials */
