@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAGU workshop, CVPR 2027</title>
+<meta name="description" content="RAGU: 1st Workshop on Retrieval-Augmented Generation and Understanding. Half-day workshop at CVPR 2027, Seattle, June 20 or 21, 2027.">
+<meta property="og:title" content="RAGU: 1st Workshop on Retrieval-Augmented Generation and Understanding">
+<meta property="og:description" content="Half-day workshop at CVPR 2027 in Seattle. Five keynotes, spotlight orals, posters, and three ways to take part with a paper.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ragu-workshop.github.io/">
+<meta property="og:image" content="https://ragu-workshop.github.io/assets/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ragu-workshop.github.io/">
+<link rel="icon" type="image/svg+xml" href="assets/ragu-bowl.svg">
+<style>
+@font-face{font-family:"Bowlby One";src:url(fonts/bowlby-one-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Work Sans";src:url(fonts/work-sans-latin-ext-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-02FF,U+1E00-1EFF}
+@font-face{font-family:"Work Sans";src:url(fonts/work-sans-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2190-2193,U+2212}
+/* Palette taken from the "Ranking images, masks, and changes" slides */
+:root{color-scheme:dark;--bg:#000;--panel:#14181c;--line:#30363d;--ink:#fff;--soft:#c3c8d0;--teal:#55a398;--mint:#8dd3c7;--pine:#16302c;--red:#e5534b;--coral:#ff8f78;--wine:#2c1311;--amber:#f2c45f;--umber:#382e1c;--slate:#4e545c;--edge:#dfe3ec}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Work Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(64px,9vw,128px) max(5vw,18px)}.in{max-width:1200px;margin:auto}
+.dots{background:radial-gradient(#1f2327 1.3px,transparent 1.6px) 0 0/13px 13px}
+h1,h2,h3{font-family:"Bowlby One","Arial Black",sans-serif;font-weight:400;margin:0;text-wrap:balance}
+h2{font-size:clamp(42px,6.6vw,84px);line-height:.98;text-transform:uppercase}h2 span{display:block}
+h3{font-size:21px;line-height:1.2}p{margin:0}a{color:inherit}img{max-width:100%}
+.t{color:var(--teal)}.r{color:var(--red)}.m{color:var(--mint)}.c{color:var(--coral)}.a{color:var(--amber)}
+.nb{white-space:nowrap;font-weight:400}.lead{color:var(--soft);font-size:18px;max-width:34em;margin-top:22px}
+.card{background:var(--panel);border:2px solid var(--edge);border-radius:22px;padding:24px;box-shadow:8px 8px 0 var(--sh,#24292f)}
+.pine{background:var(--pine);--sh:var(--teal)}.wine{background:var(--wine);--sh:var(--red)}.umber{background:var(--umber);--sh:var(--amber)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:99px;border:2px solid var(--edge);background:#000;font-weight:650;text-decoration:none;box-shadow:4px 4px 0 var(--slate);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--slate)}.btn.on{background:#fff;color:#000;border-color:#fff;box-shadow:4px 4px 0 var(--teal)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:9;background:#000;border-bottom:1px solid var(--line)}
+header .in{display:flex;align-items:center;gap:6px;padding:10px max(5vw,18px);max-width:calc(1200px + 10vw)}
+header .home{margin-right:auto;display:flex;flex:none}header .home img{height:42px;width:auto;display:block}
+nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 15px;border:2px solid transparent;border-radius:99px;text-decoration:none;font-weight:600;font-size:15px;color:var(--soft)}
+nav a:hover{color:#fff}nav a.here{color:#fff;border-color:var(--edge)}
+header .btn{min-height:44px;padding:0 20px;font-size:15px;margin-left:8px;flex:none}
+@media(max-width:860px){html{scroll-padding-top:128px}header .in{flex-wrap:wrap;padding-bottom:4px}nav{order:3;width:100%;margin-left:-14px}}
+</style>
+<header><div class="in">
+<a class="home" href="#top"><img src="assets/ragu-logo.svg" alt="RAGU, back to top" width="1532" height="396"></a>
+<nav aria-label="Sections"><a href="#speakers">Speakers</a><a href="#program">Program</a><a href="#papers">Papers</a><a href="#about">About</a><a href="#organizers">Organizers</a></nav>
+<a class="btn on" href="#contact">Contact</a>
+</div></header>
+
+<main id="top">
+<style>
+.hero{padding-top:clamp(28px,4vw,56px)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.hero h1 img{display:block;width:min(100%,600px);height:auto;margin-left:-10px}
+.hero h1 b{display:block;font-weight:400;font-size:clamp(27px,3.35vw,43px);line-height:1.1;text-transform:uppercase;margin-top:20px}
+.hero h1 u{text-decoration:none;background:linear-gradient(var(--pine),var(--pine)) 0 62%/100% 34% no-repeat}
+.hero .lead{color:#fff}.go{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.stack2{display:grid;gap:26px}
+.big{position:relative;background:var(--teal);color:#000;--sh:var(--pine);padding:28px}
+.big strong{display:block;font:400 clamp(40px,5vw,66px)/.98 "Bowlby One","Arial Black",sans-serif;text-transform:uppercase}
+.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+.chips div{border:2px solid #000;border-radius:16px;padding:12px 14px;font-size:14px;line-height:1.35;background:var(--mint)}
+.chips div:nth-child(2){background:var(--amber)}.chips div:nth-child(3){background:#000;color:#fff}
+.chips b{display:block;font-size:16px}
+.star{position:absolute;top:-22px;right:-10px;width:clamp(108px,11vw,142px);transform:rotate(9deg)}
+.ask{background:var(--red);color:#000;--sh:var(--wine);padding:26px 28px}
+.ask p{text-wrap:balance;font:400 clamp(20px,2.1vw,27px)/1.22 "Bowlby One","Arial Black",sans-serif}
+.ask small{display:block;font-size:15px;font-weight:600;margin-bottom:10px}
+@media(max-width:900px){.hero .in{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.chips{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band hero dots"><div class="in">
+<div>
+<h1><img src="assets/ragu-logo.svg" alt="RAGU" width="1532" height="396"><b>Retrieval-Augmented <u>Generation</u> and <u>Understanding</u></b></h1>
+<p class="lead">Vision models keep most of what they know in their parameters, so updates are costly and rare or recent things get missed. Retrieval lets a model consult an external, editable memory instead. RAGU brings together the people who do this for <strong class="m">visual understanding</strong> and for <strong class="c">visual generation</strong>.</p>
+<div class="go"><a class="btn on" href="#papers">Call for papers</a><a class="btn" href="#program">See the program</a></div>
+</div>
+<div class="stack2">
+<div class="card big"><strong>CVPR<br>2027<br>Workshop</strong>
+<svg class="star" viewBox="0 0 140 140" role="img" aria-label="1st edition"><path id="burst" fill="#f2c45f" stroke="#000" stroke-width="3" stroke-linejoin="round"/><text x="70" y="69" text-anchor="middle" font-family="Bowlby One,Arial Black,sans-serif" font-size="25">1st</text><text x="70" y="88" text-anchor="middle" font-family="Bowlby One,Arial Black,sans-serif" font-size="16">edition</text></svg>
+<div class="chips"><div><b>June 20 or 21</b>Exact day to be announced</div><div><b>Seattle, USA</b>Co-located with CVPR</div><div><b>Half day</b>In person</div></div></div>
+<div class="card ask"><small>The question we share</small><p>When should a vision model rely on its parameters, and when should it look things up?</p></div>
+</div>
+</div></section>
+
+<style>
+.top2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:end;margin-bottom:52px}.top2 .lead{margin:0}
+.sp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.sp .card{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.sp .art{position:relative;border-bottom:2px solid var(--edge);background:#000}.sp svg{display:block;width:100%;height:auto}.sp .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.sp .tx{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1;gap:8px}
+.sp h3{font-size:25px}.sp .af{font-weight:600;font-size:15px}.sp .tx p:not(.af){color:var(--soft);font-size:16px}
+.sp .tx>a{margin-top:auto;padding-top:10px;font-weight:600;min-height:44px;display:flex;align-items:end;text-underline-offset:4px}
+@media(max-width:940px){.sp{grid-template-columns:repeat(2,minmax(0,1fr))}.top2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.sp{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="speakers"><div class="in">
+<div class="top2"><h2><span>Five</span><span class="t">keynote</span><span class="r">speakers</span></h2>
+<p class="lead">From the roots of data-driven vision to language models, dense prediction, image generation and robots. All five speakers have confirmed and will be there in person.</p></div>
+<div class="sp">
+<article class="card pine"><div class="art" data-i="AE" data-photo="assets/speakers/efros.jpg" data-k="t"></div><div class="tx"><p class="af m">UC Berkeley</p><h3>Alexei A. Efros</h3><p>His data-driven, non-parametric vision work is a foundation for retrieval at scale.</p><a href="https://people.eecs.berkeley.edu/~efros/">Homepage</a></div></article>
+<article class="card wine"><div class="art" data-i="BO" data-photo="assets/speakers/ommer.jpg" data-k="r"></div><div class="tx"><p class="af c">LMU Munich</p><h3>Björn Ommer</h3><p>His semi-parametric diffusion models give visual generation an external memory.</p><a href="https://ommer-lab.com/people/ommer/">Homepage</a></div></article>
+<article class="card umber"><div class="art" data-i="YA" data-photo="assets/speakers/asano.jpg" data-k="a"></div><div class="tx"><p class="af a">University of Technology Nuremberg</p><h3>Yuki M. Asano</h3><p>His work on retrieval-based dense prediction and in-context scene understanding ties memory to perception.</p><a href="https://yukimasano.github.io/">Homepage</a></div></article>
+<article class="card umber"><div class="art" data-i="AA" data-photo="assets/speakers/asai.jpg" data-k="a"></div><div class="tx"><p class="af a">Carnegie Mellon University and Ai2</p><h3>Akari Asai</h3><p>Her work on Self-RAG and adaptive retrieval covers what language models learned about retrieval and attribution.</p><a href="https://akariasai.github.io/">Homepage</a></div></article>
+<article class="card pine"><div class="art" data-i="SY" data-photo="assets/speakers/yun.jpg" data-k="t"></div><div class="tx"><p class="af m">NAVER AI Lab</p><h3>Sangdoo Yun</h3><p>His work on test-time retrieval connects visual memory to embodied and vision-language-action models.</p><a href="https://sangdooyun.github.io/">Homepage</a></div></article>
+<article class="card wine"><div class="art" data-i="You?" data-k="r"></div><div class="tx"><p class="af c">Spotlight orals</p><h3>And maybe you</h3><p>Five seven-minute spotlights go mainly to accepted CVPR 2027 papers, plus one or two of the best workshop papers.</p><a href="#papers">How to take part</a></div></article>
+</div>
+</div></section>
+
+<style>
+.pg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,6vw,88px);align-items:start}
+.pg>div:first-child{position:sticky;top:110px}
+.pg ol{list-style:none;margin:0;padding:0;display:grid;gap:22px}
+.pg time{font-weight:650;font-size:17px;font-variant-numeric:tabular-nums}.pg li p{font-weight:600;font-size:15px;margin-top:4px}.pg li h3{margin-top:4px;font-size:23px}
+.pg li span{display:block;color:var(--soft);font-size:16px;margin-top:6px}
+.pause{border-block:2px dashed var(--slate);padding:20px 4px;margin:6px 20px}
+.note{margin-top:22px;color:var(--soft);font-size:16px;max-width:32em}
+@media(max-width:860px){.pg{grid-template-columns:minmax(0,1fr)}.pg>div:first-child{position:static}}
+</style>
+<section class="band dots" id="program"><div class="in pg">
+<div><h2><span class="t">One</span><span>morning in</span><span class="r">Seattle</span></h2>
+<p class="lead">Keynotes run 25 minutes including questions. Posters are grouped by mechanism, not by application, so people from recognition, generation and multimodal learning meet around the same problem.</p>
+<p class="note"><strong class="a">Preliminary schedule.</strong> The order and themes of the talks may still change. Times are local to Seattle.</p></div>
+<ol>
+<li class="card"><time>08:30–08:40</time><h3>Welcome</h3><span>Retrieval as a modeling paradigm for vision</span></li>
+<li class="card pine"><time>08:40–09:05</time><p class="m">Keynote, Alexei A. Efros</p><h3>Data-driven and <b class="nb">non-parametric</b> vision</h3></li>
+<li class="card wine"><time>09:05–09:30</time><p class="c">Keynote, Björn Ommer</p><h3>Retrieval-augmented visual generation</h3></li>
+<li class="card"><time>09:30–10:05</time><h3>Spotlight orals</h3><span>Five talks of 7 minutes: CVPR 2027 main-conference papers and best workshop papers</span></li>
+<li class="pause"><time>10:05–11:10</time><h3>Coffee and posters</h3><span>All tracks together</span></li>
+<li class="card pine"><time>11:10–11:35</time><p class="m">Keynote, Yuki M. Asano</p><h3>Retrieval and <b class="nb">in-context</b> visual understanding</h3></li>
+<li class="card umber"><time>11:35–12:00</time><p class="a">Keynote, Akari Asai</p><h3>Retrieval-augmented language models and attribution</h3></li>
+<li class="card pine"><time>12:00–12:25</time><p class="m">Keynote, Sangdoo Yun</p><h3>Retrieval for embodied and multimodal systems</h3></li>
+<li class="card"><time>12:25–12:35</time><h3>Awards and closing</h3><span>Best paper and best student paper</span></li>
+</ol>
+</div></section>
+
+<style>
+.tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.tr .card{padding:28px}.tr h3{font-size:27px;margin:6px 0 12px}.tr .k{font-weight:650;font-size:15px}.tr .card>p:last-child{color:var(--soft);font-size:16px}
+.dates{margin-top:48px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);gap:clamp(24px,4vw,56px);padding:clamp(24px,3.4vw,44px)}
+.dates h3{font-size:clamp(28px,3.4vw,42px);line-height:1.05}.dates p{color:var(--soft);font-size:16px;margin-top:16px}
+.dates ul{list-style:none;margin:0;padding:0}
+.dates li{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:16px;padding:13px 0;border-top:1px solid var(--line);align-items:baseline}.dates li:first-child{border:0;padding-top:4px}
+.dates b{font:400 19px/1.2 "Bowlby One","Arial Black",sans-serif}
+.how{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:36px}.how p{color:var(--soft);margin-top:8px;font-size:16px}
+@media(max-width:900px){.tr,.dates,.how{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.dates li{grid-template-columns:minmax(0,1fr);gap:4px}}
+</style>
+<section class="band" id="papers"><div class="in">
+<div class="top2"><h2><span>Bring</span><span class="r">your</span><span class="t">paper</span></h2>
+<p class="lead">There are three ways in: finished work, work in progress, or a paper CVPR has already accepted. Everything accepted is presented as a poster, and a few papers get a spotlight.</p></div>
+<div class="tr">
+<div class="card pine"><p class="k m">In the proceedings</p><h3>Full papers</h3><p>5 to 8 pages, excluding references. Novel, unpublished work, reviewed double-blind. Published in the CVPR 2027 Workshop Proceedings.</p></div>
+<div class="card umber"><p class="k a">Not in the proceedings</p><h3>Extended abstracts</h3><p>Up to 4 pages, excluding references. Work in progress, preliminary results and position papers, reviewed double-blind.</p></div>
+<div class="card wine"><p class="k c">Not in the proceedings</p><h3>Accepted CVPR papers</h3><p>Already accepted to the CVPR 2027 main conference? Present it at RAGU too. The organizers check only that it fits the topic.</p></div>
+</div>
+<div class="card dates"><div><h3>Planned dates</h3><p>All dates are in 2027 and will be confirmed with the final call. Submission is through OpenReview and <strong class="a">is not open yet</strong>.</p></div>
+<ul>
+<li><b class="c">February 25</b><span>CVPR decisions are out and the track for accepted CVPR papers opens</span></li>
+<li><b class="m">March 5</b><span>Full papers due</span></li>
+<li><b class="m">March 22</b><span>Full paper decisions</span></li>
+<li><b class="a">March 26</b><span>Extended abstracts due</span></li>
+<li><b class="m">March 29</b><span>Author metadata due for accepted full papers</span></li>
+<li><b class="c">April 9</b><span>Accepted CVPR papers due</span></li>
+<li><b class="a">April 16</b><span>Extended abstract decisions</span></li>
+<li><b class="m">April 23</b><span>Camera-ready full papers due</span></li>
+<li><b>June 20 or 21</b><span>Workshop day in Seattle</span></li>
+</ul></div>
+<div class="how"><div><h3>Two awards</h3><p>A best paper award for full papers and extended abstracts, and a best student paper award for submissions with a student as first author.</p></div>
+<div><h3>Before you submit</h3><p>All authors of a full paper need a complete OpenReview profile. For an extended abstract, check the dual-submission policy of any other venue you plan to send the work to.</p></div></div>
+</div></section>
+
+<style>
+.flow{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1.25fr) 34px minmax(0,1fr);align-items:center;gap:14px;margin:0 0 72px}
+.flow .card{align-self:stretch;display:flex;flex-direction:column;gap:14px}.flow .card>p{color:var(--soft);font-size:16px}
+.flow>svg{width:34px;justify-self:center}
+.q{border:2px solid var(--slate);border-radius:99px;padding:9px 16px;background:#000;font-size:16px;display:flex;gap:10px;align-items:center}.q svg{flex:none;width:20px}
+.mem{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:7px}.mem i{aspect-ratio:1;border-radius:22%;background:var(--slate)}
+.mem .y{background:var(--teal);box-shadow:0 0 0 2px #000,0 0 0 4px var(--mint)}.mem .n{background:var(--red)}
+.out{display:grid;gap:10px}.out div{border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.4}.out b{display:block;font-size:17px}
+.tp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.tp .card{padding:22px}.tp p{color:var(--soft);font-size:16px;margin-top:8px}
+@media(max-width:940px){.flow{grid-template-columns:minmax(0,1fr)}.flow>svg{transform:rotate(90deg)}.tp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.tp{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band dots" id="about"><div class="in">
+<div class="top2"><h2><span class="r">What a</span><span>model lacks,</span><span class="t">it can look up</span></h2>
+<p class="lead">Retrieval changed language modeling. In vision the same idea is spread across recognition, multimodal learning, information retrieval and generation, and those groups rarely compare notes. RAGU treats retrieval as one general way to build models, whatever the task.</p></div>
+<div class="flow">
+<div class="card"><h3>A query comes in</h3><div class="q"><svg viewBox="0 0 20 20" fill="none" stroke="#55a398" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="5.6"/><path d="M7.6 12.4 2 18"/></svg>an image, a region, a text</div><p>What should the model search with, and how does it learn to ask?</p></div>
+<svg viewBox="0 0 34 20" aria-hidden="true"><path d="M0 10h24" stroke="#8dd3c7" stroke-width="3"/><path d="M20 1l13 9-13 9z" fill="#8dd3c7"/></svg>
+<div class="card pine"><h3>The memory answers</h3><div class="mem" id="mem" role="img" aria-label="A grid of memory items. Four are retrieved, two are look-alikes."></div><p>Images, regions, captions, videos or 3D assets. <strong class="m">Useful evidence</strong> has to be told apart from <strong class="c">look-alikes</strong>.</p></div>
+<svg viewBox="0 0 34 20" aria-hidden="true"><path d="M0 10h24" stroke="#8dd3c7" stroke-width="3"/><path d="M20 1l13 9-13 9z" fill="#8dd3c7"/></svg>
+<div class="card"><h3>The model uses it</h3><div class="out"><div style="background:var(--pine)"><b class="m">To understand</b>recognition, detection, segmentation, question answering</div><div style="background:var(--wine)"><b class="c">To generate</b>images, video, motion, 3D</div></div></div>
+</div>
+<h3 style="font-size:clamp(28px,3.4vw,42px);margin-bottom:28px">Topics we want to see</h3>
+<div class="tp">
+<div class="card"><h3 class="m">Memory design</h3><p>What to store and how finely: images, regions, parts, features, graphs. Compression, indexing and scaling.</p></div>
+<div class="card"><h3 class="a">Retrieval and fusion</h3><p>Learning queries and retrieval objectives. Combining evidence with predictions by attention, voting or reranking.</p></div>
+<div class="card"><h3 class="c">Recognition</h3><p>Classification, open-vocabulary detection and segmentation, long-tail and fine-grained classes, test-time adaptation.</p></div>
+<div class="card"><h3 class="a">Generation</h3><p>Reference-guided and semi-parametric diffusion for images, video, motion and 3D. Retrieval-augmented score distillation.</p></div>
+<div class="card"><h3 class="c">Multimodal and documents</h3><p>Generation grounded in vision, visual document retrieval, knowledge-intensive visual question answering.</p></div>
+<div class="card"><h3 class="m">Video and streaming</h3><p>Long-context and real-time understanding with an external memory.</p></div>
+<div class="card"><h3 class="c">Embodied retrieval</h3><p>Memory-augmented navigation, manipulation and driving.</p></div>
+<div class="card"><h3 class="m">Synthetic memories</h3><p>Generative models as sources of retrievable knowledge. Memory banks that mix real and synthetic data.</p></div>
+<div class="card"><h3 class="a">Efficiency and scaling</h3><p>Memory versus parameters, scaling laws for retrieval, edge deployment.</p></div>
+<div class="card"><h3 class="m">Trustworthy retrieval</h3><p>Attribution and copyright, privacy and unlearning through editable memories, fairness, provenance, memory poisoning.</p></div>
+<div class="card"><h3 class="a">Benchmarks</h3><p>Datasets, metrics and evaluation for retrieval-augmented vision.</p></div>
+<div class="card pine"><h3>Not on the list?</h3><p>If your system queries an external memory and uses what it finds to predict or generate, it belongs here.</p></div>
+</div>
+</div></section>
+
+<style>
+.og{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.2fr);gap:clamp(32px,5vw,72px);align-items:start}
+.ppl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ppl div{border:2px solid var(--line);border-radius:16px;padding:16px 18px;background:#000}.ppl b{display:block;font-size:19px;line-height:1.3}.ppl span{color:var(--soft);font-size:15px}
+.ppl div:nth-child(4n+1){background:var(--pine)}.ppl div:nth-child(4n){background:var(--wine)}.ppl div:nth-child(4n+2){background:var(--umber)}
+.pc{margin-top:64px}.pc ul{list-style:none;padding:0;margin:24px 0 0;columns:3 250px;column-gap:40px}.pc li{break-inside:avoid;padding:9px 0;border-top:1px solid var(--line);line-height:1.4}.pc li span{display:block;color:var(--soft);font-size:15px}
+@media(max-width:860px){.og{grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){.ppl{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="organizers"><div class="in">
+<div class="og"><div><h2><span>Who’s</span><span class="t">in the</span><span class="r">kitchen</span></h2><p class="lead">Eight organizers from six institutions in five countries.</p></div>
+<div class="card"><div class="ppl">
+<div><b>Bill Psomas</b><span>Czech Technical University in Prague</span></div>
+<div><b>Sara Sarto</b><span>University of Modena and Reggio Emilia</span></div>
+<div><b>Nicola Messina</b><span>ISTI-CNR, Pisa</span></div>
+<div><b>Xu Zheng</b><span>Great Bay University and Familari</span></div>
+<div><b>Marcella Cornia</b><span>University of Modena and Reggio Emilia</span></div>
+<div><b>Giorgos Tolias</b><span>Czech Technical University in Prague</span></div>
+<div><b>Gabriela Csurka</b><span>NAVER LABS Europe</span></div>
+<div><b>Mohamed Elhoseiny</b><span>KAUST</span></div>
+</div></div></div>
+<div class="pc"><h3 style="font-size:clamp(28px,3.4vw,42px)">Program committee</h3><ul>
+<li>Tilemachos Aravanis<span>Czech Technical University in Prague</span></li>
+<li>Irene Ballester Campos<span>TU Wien</span></li>
+<li>Eirini Baltzi<span>National Technical University of Athens</span></li>
+<li>Dionysis Christopoulos<span>National Technical University of Athens</span></li>
+<li>Alberto Compagnoni<span>University of Modena and Reggio Emilia</span></li>
+<li>Jinlin He<span>China University of Mining &amp; Technology, Beijing</span></li>
+<li>Yu Huang<span>City University of Hong Kong</span></li>
+<li>Marco Morini<span>University of Modena and Reggio Emilia</span></li>
+<li>Ye Pan<span>HKUST (Guangzhou)</span></li>
+<li>Marcin Przewięźlikowski<span>Jagiellonian University</span></li>
+<li>George Retsinas<span>NVIDIA</span></li>
+<li>Nicola Ricciardi<span>University of Modena and Reggio Emilia</span></li>
+<li>Vladan Stojnić<span>Czech Technical University in Prague</span></li>
+<li>Pavel Šuma<span>Czech Technical University in Prague</span></li>
+<li>Chi Kit Wong<span>HKUST (Guangzhou)</span></li>
+<li>Hongfei (Faye) Zhang<span>HKUST (Guangzhou)</span></li>
+</ul></div>
+</div></section>
+</main>
+
+<style>
+footer{background:var(--teal);color:#000}
+footer .in{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px;align-items:end}
+footer h2{font-size:clamp(38px,5.6vw,72px)}footer p{font-size:18px;max-width:32em;margin-top:18px}
+footer .mail{display:inline-block;margin-top:18px;font-weight:700;font-size:clamp(17px,2vw,22px);overflow-wrap:anywhere;text-underline-offset:5px}
+footer img{width:min(100%,380px);height:auto;justify-self:end;display:block}
+footer small{grid-column:1/-1;border-top:2px solid #000;padding-top:18px;font-size:15px}
+@media(max-width:760px){footer .in{grid-template-columns:minmax(0,1fr)}footer img{justify-self:start}}
+</style>
+<footer class="band" id="contact"><div class="in">
+<div><h2>Hungry for more?</h2><p>Questions about papers, reviewing or the program go to Bill Psomas. For background reading, start with <a href="https://github.com/zhengxuJosh/Awesome-RAG-Vision">Awesome-RAG-Vision</a>, maintained by Xu Zheng.</p>
+<a class="mail" href="mailto:vasileios.psomas@fel.cvut.cz">vasileios.psomas@fel.cvut.cz</a></div>
+<img src="assets/ragu-logo.svg" alt="" width="1532" height="396">
+<small>RAGU, 1st Workshop on Retrieval-Augmented Generation and Understanding, CVPR 2027, Seattle</small>
+</div></footer>
+
+<script>
+{
+const pts=[];for(let i=0;i<28;i++){const r=i%2?50:67,a=i*Math.PI/14;pts.push((70+r*Math.sin(a)).toFixed(1)+' '+(70-r*Math.cos(a)).toFixed(1))}
+document.getElementById('burst').setAttribute('d','M'+pts.join('L')+'Z');
+
+const hit={10:'y',13:'y',19:'y',21:'y',5:'n',24:'n'};
+document.getElementById('mem').innerHTML=Array.from({length:32},(_,i)=>`<i class="${hit[i]||''}"></i>`).join('');
+
+/* Speaker photos: add the file named in data-photo (square, 800px or more) and it covers the initials */
+const pal={t:['#55a398','#16302c','#8dd3c7'],r:['#e5534b','#2c1311','#ff8f78'],a:['#f2c45f','#382e1c','#f2c45f']};
+document.querySelectorAll('.art').forEach((el,n)=>{
+  const [main,dark,lite]=pal[el.dataset.k],s=[];
+  for(let y=0;y<7;y++)for(let x=0;x<9;x++){const h=(x*7+y*13+n*11+x*y*3)%10;s.push(`<rect x="${x*40+3}" y="${y*40+3}" width="34" height="34" rx="8" fill="${h<2?main:h<6?dark:'#1f2327'}"/>`)}
+  const t=el.dataset.i;
+  el.innerHTML=`<svg viewBox="0 0 360 280" aria-hidden="true">${s.join('')}<text x="180" y="178" text-anchor="middle" font-family="Bowlby One,Arial Black,sans-serif" font-size="${t.length>2?88:112}" fill="#fff" stroke="#000" stroke-width="16" stroke-linejoin="round" paint-order="stroke">${t}</text></svg>`;
+  if(el.dataset.photo){const im=new Image();im.alt=el.closest('article').querySelector('h3').textContent;im.onload=()=>el.append(im);im.src=el.dataset.photo}});
+
+const links=[...document.querySelectorAll('nav a')];
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('here',a.hash==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('main section').forEach(s=>spy.observe(s));
+}
+</script>
+</body>
+</html>
